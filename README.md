@@ -89,22 +89,33 @@ Generated files:
 - **Auditability:** every decision records finding, risk, action, status, and reason.
 - **Least privilege:** production Lambda roles should grant only the specific read and remediation permissions required.
 
-## Interview questions
+## Design FAQ
 
-### Why use dry-run mode?
-To make the tool safe for assessment and CI. Operators can review the plan before any account mutation.
+This section explains the design in plain language. The local repository uses JSON findings and simulation, so it can be reviewed without changing a real AWS account.
 
-### How do you prevent remediation loops?
-Use a deterministic remediation key, persist execution state, and re-check the resource after remediation. A successful action should not be scheduled again for the same resource state.
+### Why is dry-run the default?
 
-### How would you deploy this on AWS?
-Use EventBridge or a scheduled Lambda for scanning, S3/DynamoDB for state, CloudWatch for alarms, SNS or an incident system for notification, and Terraform for repeatable infrastructure.
+Security and infrastructure changes can have a large blast radius. Dry-run mode produces a plan and an audit record without modifying an account. An operator can review the finding, risk, action, and reason before a controlled execution path is enabled.
 
-### How do you decide what can be automated?
-Classify actions by blast radius. Tagging and evidence collection are low risk; changing network access is higher risk; deletion is never automatic by default.
+### How does the tool decide what it may automate?
 
-### What would you improve for production?
-Add boto3 integrations, DynamoDB conditional state writes, AWS Config aggregation, approval workflows, KMS encryption, IAM policy validation, integration tests, and metrics for remediation success and escalation backlog.
+The policy engine maps each finding type to a risk level and decision. Adding a missing tag is low risk and can be simulated as an automatic action. Changing network access or disabling a key requires approval. Unknown, region, or destructive actions are escalated instead of being applied automatically.
+
+### How are remediation loops avoided?
+
+Every plan has a deterministic key made from the finding ID and action. The remediator tracks completed keys so the same action is not executed twice in one run. In production, that state would be stored with a conditional write in DynamoDB, and the resource would be rechecked after remediation.
+
+### What happens to risky findings?
+
+They become `PENDING_APPROVAL` or `ESCALATED`, depending on the policy. This makes the boundary visible rather than silently ignoring the finding. A production workflow could connect those states to a change-management or incident system.
+
+### How would the AWS version be connected?
+
+AWS Config, CloudTrail, or a scheduled assessment could provide findings. EventBridge or Lambda could start the scan, DynamoDB could store state, CloudWatch could alert on unresolved findings, and SNS or an incident platform could notify owners. Terraform would keep the platform configuration repeatable.
+
+### What would be added before production use?
+
+The next steps would be boto3-backed detectors, AWS Config aggregation, DynamoDB conditional state writes, an approval workflow, KMS encryption, least-privilege IAM policies, post-action verification, integration tests, and metrics for remediation success and escalation backlog.
 
 ## Useful files
 

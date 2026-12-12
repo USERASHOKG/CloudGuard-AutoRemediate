@@ -1,0 +1,13 @@
+% CloudGuard AutoRemediate resume entry
+% Copy this block into the Projects section of your resume.
+% It assumes the resume defines:
+% \project{Project title}{Technology stack | Date}
+
+\project{CloudGuard AutoRemediate -- AWS Security, Compliance \& L1 Remediation Platform}{Python, AWS, Terraform, Lambda, CloudWatch, DynamoDB | 2026}
+\begin{itemize}
+    \item Built a Python-based compliance scanner that normalizes AWS-style findings across S3, EC2, IAM, security groups, and approved-region checks.
+    \item Designed a risk-based policy engine that separates low-risk auto-remediation, approval-required infrastructure changes, and critical manual escalation.
+    \item Implemented dry-run-by-default execution, deterministic remediation keys, duplicate-action prevention, and append-only JSONL audit logging.
+    \item Added Terraform scaffolding for DynamoDB remediation state and CloudWatch logs, an EventBridge/Lambda handler, Docker support, and GitHub Actions CI.
+    \item Wrote automated tests covering risk classification, dry-run behavior, safe-action simulation, idempotency, and audit records.
+\end{itemize}

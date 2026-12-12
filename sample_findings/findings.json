@@ -1,0 +1,6 @@
+[
+  {"finding_id":"f-001","resource_type":"AWS::EC2::Instance","resource_id":"i-001","check":"MISSING_EC2_TAG","region":"ap-south-1","details":{"required_tag":"Owner"}},
+  {"finding_id":"f-002","resource_type":"AWS::S3::Bucket","resource_id":"orders-prod","check":"S3_UNENCRYPTED","region":"ap-south-1","details":{}},
+  {"finding_id":"f-003","resource_type":"AWS::EC2::SecurityGroup","resource_id":"sg-001","check":"OPEN_SECURITY_GROUP","region":"ap-south-1","details":{"port":22,"cidr":"0.0.0.0/0"}},
+  {"finding_id":"f-004","resource_type":"AWS::S3::Bucket","resource_id":"legacy-bucket","check":"WRONG_REGION","region":"us-east-1","details":{"approved_region":"ap-south-1"}}
+]
